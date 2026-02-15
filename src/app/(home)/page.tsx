@@ -1,10 +1,10 @@
+import { AllArticlePageSkeleton } from "@/components/skeletons";
 import { BlogFooter } from "../../../components/home/blog-footer";
 import HeroSection from "../../../components/home/hero-section";
 import TopArticles from "../../../components/home/top-articles";
 import { Button } from "../../../components/ui/button";
 import Link from "next/link";
 import React, { Suspense } from "react";
-import { AllArticlePageSkeleton } from "../articles/page";
 
 const page = async () => {
   return (
@@ -21,7 +21,7 @@ const page = async () => {
             <p> Discover our trending content </p>
           </div>
 
-          <Suspense fallback={<AllArticlePageSkeleton/>}> 
+          <Suspense fallback={<AllArticlePageSkeleton />}> 
             <TopArticles />
           </Suspense>
 

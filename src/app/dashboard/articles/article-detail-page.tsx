@@ -42,14 +42,20 @@ const ArticleDetailPage: React.FC<ArticleDetailPageProps> = async ({
       articleId: article.id,
     },
   });
-  const { userId } = await auth(); //clerk provider gives user's id
-  const user = await prisma.user.findUnique({
-    where: {
-      clerkUserId: userId as string,
-    },
-  });
 
-  const isLiked: boolean = likes.some((like) => like.userId === user?.id); //true if the user has already liked
+  // 1. Get the Clerk ID (will be null if not logged in)
+  const { userId } = await auth();
+
+  // 2. Only query Prisma if we actually have a userId
+  const user = userId
+    ? await prisma.user.findUnique({
+        where: { clerkUserId: userId },
+      })
+    : null;
+
+  // 3. Check for likes using the DB internal ID (user?.id)
+  // If user is null, isLiked will safely result in false
+  const isLiked: boolean = likes.some((like) => like.userId === user?.id);
 
   return (
     <div className="min-h-screen bg-background">

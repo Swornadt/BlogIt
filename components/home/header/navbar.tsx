@@ -28,9 +28,9 @@ const Navbar = () => {
             <Link href="/" className="flex items-center space-x-2">
               <span className="font-bold text-2xl">
                 <span className="bg-gradient-to-r from-purple-600 to bg-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                  Byte
+                  Blog
                 </span>
-                <span className="text-foreground">Code</span>
+                <span className="text-foreground">It</span>
               </span>
             </Link>
           </div>

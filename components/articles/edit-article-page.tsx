@@ -13,6 +13,7 @@ import { Button } from "../ui/button";
 import "react-quill-new/dist/quill.snow.css";
 import { Article } from "@prisma/client";
 import { editArticle } from "@/actions/edit-article";
+import Image from "next/image";
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
@@ -83,7 +84,7 @@ const EditArticlePage: React.FC<EditArticleProps> = ({ article }) => {
               <Input type="file" id="ftd-img" name="ftdImg" accept="image/*" />
               <div className="mb-4">
                 {article.featuredImage && (
-                  <img
+                  <Image
                     src={article.featuredImage}
                     alt="ftd-img"
                     className="w-48 h-32 object-cover rounded-md"

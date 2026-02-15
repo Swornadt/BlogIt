@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Search } from "lucide-react";
 import type { Prisma } from "@prisma/client";
 import Link from "next/link";
-import Navbar from "../home/header/navbar";
+import Image from "next/image";
 
 type AllArticlePageProps = {
   articles: Prisma.ArticleGetPayload<{
@@ -34,7 +34,7 @@ const AllArticlePage: React.FC<AllArticlePageProps> = async ({ articles }) => {
           >
             <div className="p-6">
               <div className="relative mb-4 h-48 w-full overflow-hidden rounded-xl">
-                <img
+                <Image
                   src={article.featuredImage}
                   alt="some stuff"
                   className="object-fit"

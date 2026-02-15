@@ -6,9 +6,17 @@ import React, { ReactNode } from 'react';
 const Layout = async ({children}:{children:ReactNode}) => { //async as it is a server-side component
     
     const user = await currentUser();
-    if(!user) {
-        return null;
+
+    // 1. If no user is logged in, just render the layout as a guest
+    if (!user) {
+        return (
+            <div>
+                <Navbar />
+                {children}
+            </div>
+        );
     }
+    
     //checking if a user already exists in our db through comparing clerk id and db id
     const loggedInUser = await prisma.user.findUnique({
         where:{clerkUserId: user.id},
